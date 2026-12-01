@@ -1,0 +1,11 @@
+.venv/
+data/
+__pycache__/
+.env
+node_modules/
+demo/out/
+.pytest_cache/
+.vercel/
+
+# 개인 문서
+지원서_답변.md

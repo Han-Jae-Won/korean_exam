@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>{{ title }}</title>
+<style>
+@page { size: A4; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 10.2pt/1.65 "Noto Serif KR", "Batang", serif; color: #111; word-break: keep-all; }
+h1, h2, th, .tag { font-family: "Noto Sans KR", "Malgun Gothic", sans-serif; }
+h1 { font-size: 17pt; margin: 0 0 1mm; }
+.sub { color: #444; border-bottom: 1.2pt solid #111; padding-bottom: 2mm; margin-bottom: 5mm; }
+h2 { font-size: 11.5pt; margin: 6mm 0 2mm; break-after: avoid; }
+table { width: 100%; border-collapse: collapse; }
+th, td { border: .4pt solid #888; padding: 2mm 2.5mm; vertical-align: top; text-align: left; }
+th { background: #f0f0ee; font-weight: 500; width: 22mm; font-size: 9.5pt; }
+.sec { display: grid; grid-template-columns: 1fr 1fr; border: .4pt solid #888; margin-bottom: 3mm; break-inside: avoid; }
+.sec > div { padding: 3mm; }
+.sec > div:first-child { border-right: .4pt solid #888; white-space: pre-line; }
+.sec b { display: block; font-family: "Noto Sans KR", "Malgun Gothic", sans-serif; font-size: 9.5pt; margin-bottom: 1mm; }
+ul, ol { margin: 0; padding-left: 5.5mm; } li { margin-bottom: 1mm; }
+.blank { display: inline-block; border-bottom: .7pt solid #111; min-width: 22mm; height: 1em; }
+.lines { height: 22mm; background: repeating-linear-gradient(#fff 0 7mm, #999 7mm 7.1mm); margin: 1mm 0 3mm; }
+.a { color: #333; border-left: 1.5pt solid #999; padding-left: 2.5mm; margin: 1mm 0 3mm; }
+</style></head><body>
+<h1>{{ title }}</h1>
+<div class="sub">{{ author }}{{ ' · ' if author }}{{ m.genre }} · {{ '교사용' if teacher else '학생용　　　이름: ______________' }}</div>
+<table>
+  <tr><th>{{ '주제' if kind == '문학' else '중심 내용' }}</th><td>{% if teacher %}{{ m.theme }}{% else %}<div class="lines" style="height:15mm"></div>{% endif %}</td></tr>
+  <tr><th>개관</th><td>{{ m.overview }}</td></tr>
+  <tr><th>특징</th><td><ul>{% for f in m.features %}<li>{{ f }}</li>{% endfor %}</ul></td></tr>
+</table>
+<h2>단락별 분석</h2>
+{% for s in m.sections %}<div class="sec"><div>{{ s.quote }}</div><div><b>{{ loop.index }}. {{ s.heading }}</b>{{ s.html }}</div></div>{% endfor %}
+{% if m.vocab %}<h2>어휘</h2>
+<table>{% for v in m.vocab %}<tr><th>{{ v.word }}</th><td>{% if teacher %}{{ v.meaning }}{% else %}&nbsp;{% endif %}</td></tr>{% endfor %}</table>{% endif %}
+{% if teacher %}<h2>출제 포인트</h2><ul>{% for x in m.points %}<li>{{ x }}</li>{% endfor %}</ul>{% endif %}
+<h2>확인 문제</h2>
+<ol>{% for x in m.questions %}<li>{{ x.q }}{% if teacher %}<div class="a">{{ x.a }}</div>{% else %}<div class="lines"></div>{% endif %}</li>{% endfor %}</ol>
+</body></html>
